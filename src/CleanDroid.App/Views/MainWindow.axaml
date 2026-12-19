@@ -1,0 +1,133 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:CleanDroid.App.ViewModels"
+        xmlns:views="using:CleanDroid.App.Views"
+        xmlns:res="using:CleanDroid.App.Resources"
+        mc:Ignorable="d" d:DesignWidth="1060" d:DesignHeight="700"
+        x:Class="CleanDroid.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{x:Static res:Strings.AppTitle}"
+        Icon="/Assets/app.ico"
+        Width="1060" Height="700" MinWidth="960" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}">
+
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:DevicesPageViewModel">
+      <views:DevicesPageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:EasyDebloatViewModel">
+      <views:EasyDebloatPageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ProDebloatViewModel">
+      <views:ProDebloatPageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:RestoreViewModel">
+      <views:RestorePageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:HelpPageViewModel">
+      <views:HelpPageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:SettingsPageViewModel">
+      <views:SettingsPageView />
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid ColumnDefinitions="244,*">
+
+    <!-- Sidebar -->
+    <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}"
+            BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="14,20,14,14">
+
+        <!-- Brand -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="11" Margin="7,0,0,24">
+          <!-- The mark in the accent colour, so it follows the light/dark theme like iDevice Studio's. -->
+          <Path Width="32" Height="32" Data="{StaticResource LogoMark}" Fill="{DynamicResource AccentForegroundBrush}"
+                Stretch="Uniform" VerticalAlignment="Center" />
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="{x:Static res:Strings.AppTitle}" FontSize="15" FontWeight="SemiBold" LetterSpacing="-0.2" />
+            <TextBlock Text="{x:Static res:Strings.AppPublisher}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Bottom: update hint and device status -->
+        <StackPanel DockPanel.Dock="Bottom" Spacing="10">
+          <Button Classes="primary" HorizontalAlignment="Stretch"
+                  IsVisible="{Binding Updates.HasUpdate}" Command="{Binding ShowUpdatesCommand}"
+                  Content="{x:Static res:Strings.UpdateSidebarHint}" />
+
+          <!-- Device status: green once a device is ready, opens the devices page. -->
+          <Button Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,10"
+                  Command="{Binding ShowDevicesCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="9">
+              <Ellipse Classes="status" VerticalAlignment="Center"
+                       Classes.ok="{Binding Devices.HasActiveDevice}"
+                       Classes.attention="{Binding Devices.IsSelectedUnauthorized}" />
+              <TextBlock Text="{Binding Devices.StatusText}" FontSize="12" FontWeight="Medium"
+                         TextTrimming="CharacterEllipsis" VerticalAlignment="Center" MaxWidth="170" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <!-- Navigation. Order must match the AppPage enum. -->
+        <StackPanel>
+          <TextBlock Classes="section" Text="{x:Static res:Strings.NavSection}" Margin="11,0,0,8" />
+          <ListBox Classes="nav" SelectedIndex="{Binding SelectedPageIndex}">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBoxItem>
+              <StackPanel Orientation="Horizontal" Spacing="11">
+                <Path Classes="icon" Data="{StaticResource IconDevices}" />
+                <TextBlock Text="{x:Static res:Strings.NavDevices}" VerticalAlignment="Center" />
+              </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+              <StackPanel Orientation="Horizontal" Spacing="11">
+                <Path Classes="icon" Data="{StaticResource IconEasy}" />
+                <TextBlock Text="{x:Static res:Strings.NavEasy}" VerticalAlignment="Center" />
+              </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+              <StackPanel Orientation="Horizontal" Spacing="11">
+                <Path Classes="icon" Data="{StaticResource IconPro}" />
+                <TextBlock Text="{x:Static res:Strings.NavPro}" VerticalAlignment="Center" />
+              </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+              <StackPanel Orientation="Horizontal" Spacing="11">
+                <Path Classes="icon" Data="{StaticResource IconRestore}" />
+                <TextBlock Text="{x:Static res:Strings.NavRestore}" VerticalAlignment="Center" />
+              </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+              <StackPanel Orientation="Horizontal" Spacing="11">
+                <Path Classes="icon" Data="{StaticResource IconHelp}" />
+                <TextBlock Text="{x:Static res:Strings.NavHelp}" VerticalAlignment="Center" />
+              </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+              <StackPanel Orientation="Horizontal" Spacing="11">
+                <Path Classes="icon" Data="{StaticResource IconSettings}" />
+                <TextBlock Text="{x:Static res:Strings.NavSettings}" VerticalAlignment="Center" />
+              </StackPanel>
+            </ListBoxItem>
+          </ListBox>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- Content: calm cross-fade between pages (dropped when Windows animations are off). -->
+    <TransitioningContentControl Grid.Column="1" x:Name="PageHost" Content="{Binding CurrentPage}">
+      <TransitioningContentControl.PageTransition>
+        <CrossFade Duration="0:0:0.15" />
+      </TransitioningContentControl.PageTransition>
+    </TransitioningContentControl>
+  </Grid>
+</Window>

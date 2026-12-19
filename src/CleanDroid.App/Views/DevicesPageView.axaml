@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CleanDroid.App.ViewModels"
+             xmlns:res="using:CleanDroid.App.Resources"
+             x:Class="CleanDroid.App.Views.DevicesPageView"
+             x:DataType="vm:DevicesPageViewModel">
+  <Grid Margin="{DynamicResource PagePadding}" RowDefinitions="Auto,Auto,*">
+
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,20">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="title" Text="{x:Static res:Strings.DevicesTitle}" />
+        <TextBlock Classes="subtitle" MaxWidth="560" HorizontalAlignment="Left" Text="{x:Static res:Strings.DevicesSubtitle}" />
+      </StackPanel>
+      <Button Grid.Column="1" Classes="ghost" VerticalAlignment="Center"
+              Command="{Binding Devices.RefreshCommand}" Content="{x:Static res:Strings.DevicesRefresh}" />
+    </Grid>
+
+    <StackPanel Grid.Row="1" Spacing="12" Margin="0,0,0,12">
+      <Border Classes="flat" IsVisible="{Binding Devices.HasError}">
+        <ContentControl Content="{Binding Devices.Error}" />
+      </Border>
+      <Border Classes="confirm" IsVisible="{Binding Devices.IsSelectedUnauthorized}">
+        <TextBlock Classes="body" Text="{x:Static res:Strings.DevicesUnauthorizedHint}" />
+      </Border>
+    </StackPanel>
+
+    <Panel Grid.Row="2">
+      <!-- Empty state -->
+      <Border Classes="card" VerticalAlignment="Top" IsVisible="{Binding !Devices.HasDevices}">
+        <StackPanel Spacing="3">
+          <TextBlock Classes="body" FontWeight="SemiBold" Text="{x:Static res:Strings.DevicesEmptyTitle}" />
+          <TextBlock Classes="hint" Text="{x:Static res:Strings.DevicesEmptyHint}" />
+        </StackPanel>
+      </Border>
+
+      <DockPanel IsVisible="{Binding Devices.HasDevices}">
+        <TextBlock DockPanel.Dock="Top" Classes="hint" Margin="2,0,0,10" Text="{x:Static res:Strings.DevicesPickHint}" />
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <ListBox Classes="cards" ItemsSource="{Binding Devices.Items}" SelectedItem="{Binding Devices.Selected}">
+            <ListBox.ItemTemplate>
+              <DataTemplate DataType="vm:DeviceItemViewModel">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding Title}" FontWeight="Medium" />
+                    <TextBlock Classes="hint mono" Text="{Binding Serial}" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Ellipse Classes="status" VerticalAlignment="Center"
+                             Classes.ok="{Binding IsReady}"
+                             Classes.attention="{Binding IsUnauthorized}"
+                             Classes.error="{Binding IsProblem}" />
+                    <TextBlock Classes="hint" Text="{Binding StateText}" VerticalAlignment="Center" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </ScrollViewer>
+      </DockPanel>
+    </Panel>
+  </Grid>
+</UserControl>

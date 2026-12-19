@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>CleanDroid</value></data>
+  <data name="AppPublisher" xml:space="preserve"><value>CJR Labs</value></data>
+  <data name="NavSection" xml:space="preserve"><value>Navigation</value></data>
+  <data name="NavDevices" xml:space="preserve"><value>Devices</value></data>
+  <data name="NavEasy" xml:space="preserve"><value>EasyDebloat</value></data>
+  <data name="NavPro" xml:space="preserve"><value>ProDebloat</value></data>
+  <data name="NavRestore" xml:space="preserve"><value>Restore</value></data>
+  <data name="NavHelp" xml:space="preserve"><value>Help</value></data>
+  <data name="NavSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="StatusNoDevice" xml:space="preserve"><value>No device connected</value></data>
+  <data name="StatusUnauthorized" xml:space="preserve"><value>Allow USB debugging on the phone</value></data>
+  <data name="StatusStarting" xml:space="preserve"><value>Looking for devices …</value></data>
+  <data name="DeviceStateReady" xml:space="preserve"><value>Connected</value></data>
+  <data name="DeviceStateUnauthorized" xml:space="preserve"><value>Waiting for permission on the phone</value></data>
+  <data name="DeviceStateOffline" xml:space="preserve"><value>Not responding</value></data>
+  <data name="DeviceStateOtherFormat" xml:space="preserve"><value>Not usable ({0})</value></data>
+  <data name="DevicesTitle" xml:space="preserve"><value>Connected devices</value></data>
+  <data name="DevicesSubtitle" xml:space="preserve"><value>Android devices with USB debugging turned on appear here on their own.</value></data>
+  <data name="DevicesEmptyTitle" xml:space="preserve"><value>No device found</value></data>
+  <data name="DevicesEmptyHint" xml:space="preserve"><value>Connect your phone with a USB cable and turn on USB debugging. The Help page shows how.</value></data>
+  <data name="DevicesUnauthorizedHint" xml:space="preserve"><value>Unlock the phone and confirm “Allow USB debugging?”. Tick “Always allow from this computer” so you aren’t asked again.</value></data>
+  <data name="DevicesPickHint" xml:space="preserve"><value>EasyDebloat and ProDebloat work on the selected device.</value></data>
+  <data name="DevicesRefresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="DevicesAdbFailed" xml:space="preserve"><value>adb isn’t responding.</value></data>
+  <data name="EasySubtitle" xml:space="preserve"><value>Ready-made lists remove the usual suspects in one go.</value></data>
+  <data name="EasyPackageSection" xml:space="preserve"><value>Debloat list</value></data>
+  <data name="EasyGoogleTitle" xml:space="preserve"><value>Google bloatware</value></data>
+  <data name="EasyGoogleHint" xml:space="preserve"><value>Google apps and services shipped by default</value></data>
+  <data name="EasySystemTitle" xml:space="preserve"><value>Android system bloat</value></data>
+  <data name="EasySystemHint" xml:space="preserve"><value>Preinstalled system components</value></data>
+  <data name="EasyThirdPartyTitle" xml:space="preserve"><value>Third-party bloat</value></data>
+  <data name="EasyThirdPartyHint" xml:space="preserve"><value>Third-party apps shipped by default</value></data>
+  <data name="EasyManufacturerTitle" xml:space="preserve"><value>Manufacturer apps</value></data>
+  <data name="EasyManufacturerHint" xml:space="preserve"><value>Only your brand’s apps</value></data>
+  <data name="EasyBrand" xml:space="preserve"><value>Manufacturer</value></data>
+  <data name="EasyPreviewSection" xml:space="preserve"><value>What will be removed</value></data>
+  <data name="EasyOnDeviceFormat" xml:space="preserve"><value>On your device: {0} of {1}</value></data>
+  <data name="EasyNotCheckedFormat" xml:space="preserve"><value>{0} packages. Connect a device to see which of them are on it.</value></data>
+  <data name="EasyChecking" xml:space="preserve"><value>Checking the device …</value></data>
+  <data name="EasyNothingOnDevice" xml:space="preserve"><value>None of these apps are on this device.</value></data>
+  <data name="EasyMissingFormat" xml:space="preserve"><value>{0} packages of this list aren’t on this device</value></data>
+  <data name="EasySelectedFormat" xml:space="preserve"><value>{0} selected</value></data>
+  <data name="EasySelectRecommended" xml:space="preserve"><value>Recommended only</value></data>
+  <data name="EasySelectNone" xml:space="preserve"><value>None</value></data>
+  <data name="EasyRiskHint" xml:space="preserve"><value>Recommended apps are preselected, optional ones you tick yourself. Risky apps aren’t in these lists.</value></data>
+  <data name="RiskRecommended" xml:space="preserve"><value>Recommended</value></data>
+  <data name="RiskOptional" xml:space="preserve"><value>Optional</value></data>
+  <data name="RiskRisky" xml:space="preserve"><value>Risky</value></data>
+  <data name="EasyFooter" xml:space="preserve"><value>Apps are removed for the current user. You can bring them back under Restore.</value></data>
+  <data name="DebloatStart" xml:space="preserve"><value>Start debloat</value></data>
+  <data name="DebloatConfirmFormat" xml:space="preserve"><value>Remove {0} packages from {1}?</value></data>
+  <data name="DebloatConfirm" xml:space="preserve"><value>Remove</value></data>
+  <data name="DebloatProgressFormat" xml:space="preserve"><value>Removing … {0} of {1}</value></data>
+  <data name="DebloatSummaryFormat" xml:space="preserve"><value>Done: {0} removed, {1} not installed, {2} failed.</value></data>
+  <data name="DebloatDisabledNoteFormat" xml:space="preserve"><value>{0} system apps were disabled instead: this Android version doesn’t allow removing them without root. Disabled apps are hidden and never run; Restore switches them back on.</value></data>
+  <data name="DebloatCancelled" xml:space="preserve"><value>Stopped early.</value></data>
+  <data name="DebloatNoDeviceTitle" xml:space="preserve"><value>Connect a device first</value></data>
+  <data name="DebloatNoDeviceHint" xml:space="preserve"><value>As soon as a phone with USB debugging is connected, you can start here.</value></data>
+  <data name="ActionCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ActionStop" xml:space="preserve"><value>Stop</value></data>
+  <data name="ProSubtitle" xml:space="preserve"><value>Pick every installed package yourself. Full control, full responsibility.</value></data>
+  <data name="ProFilterPlaceholder" xml:space="preserve"><value>Filter packages</value></data>
+  <data name="ProReload" xml:space="preserve"><value>Reload</value></data>
+  <data name="ProClearSelection" xml:space="preserve"><value>Clear selection</value></data>
+  <data name="ProSelectedFormat" xml:space="preserve"><value>{0} of {1} selected</value></data>
+  <data name="ProLoading" xml:space="preserve"><value>Loading the package list …</value></data>
+  <data name="ProLoadFailed" xml:space="preserve"><value>The package list couldn’t be loaded.</value></data>
+  <data name="ProFooter" xml:space="preserve"><value>Removing core system packages can make your device unusable. When in doubt, leave them alone.</value></data>
+  <data name="ProRemove" xml:space="preserve"><value>Remove selected</value></data>
+  <data name="ProRiskyWarningFormat" xml:space="preserve"><value>{0} of them are risky: {1}. The phone may be hard to use afterwards.</value></data>
+  <data name="RestoreSubtitle" xml:space="preserve"><value>Apps removed or disabled for the main user, by CleanDroid or any other tool. They come back from the device’s own copy, no download needed.</value></data>
+  <data name="RestoreEmptyTitle" xml:space="preserve"><value>Nothing to restore</value></data>
+  <data name="RestoreEmptyHint" xml:space="preserve"><value>No apps are removed or disabled on this device.</value></data>
+  <data name="RestoreLoadFailed" xml:space="preserve"><value>The list of removed apps couldn’t be loaded.</value></data>
+  <data name="RestoreStart" xml:space="preserve"><value>Restore selected</value></data>
+  <data name="RestoreFooter" xml:space="preserve"><value>Restored apps return in the version that came with the phone. Update them in the Play Store afterwards.</value></data>
+  <data name="RestoreLogFormat" xml:space="preserve"><value>Restoring {0} packages on {1} …</value></data>
+  <data name="RestoreSummaryFormat" xml:space="preserve"><value>Done: {0} restored, {2} failed.</value></data>
+  <data name="HelpSubtitle" xml:space="preserve"><value>From factory settings to a clean device in five steps.</value></data>
+  <data name="HelpStep1Title" xml:space="preserve"><value>Unlock developer options</value></data>
+  <data name="HelpStep1Body" xml:space="preserve"><value>Settings → “About phone” or “System information” → tap “Build number” seven times.</value></data>
+  <data name="HelpStep2Title" xml:space="preserve"><value>Turn on USB debugging</value></data>
+  <data name="HelpStep2Body" xml:space="preserve"><value>Settings → Developer options → turn on “USB debugging”.</value></data>
+  <data name="HelpStep3Title" xml:space="preserve"><value>Connect your device</value></data>
+  <data name="HelpStep3Body" xml:space="preserve"><value>Connect it with a USB cable and confirm “Allow USB debugging?” on the device.</value></data>
+  <data name="HelpStep4Title" xml:space="preserve"><value>Check the connection</value></data>
+  <data name="HelpStep4Body" xml:space="preserve"><value>The device appears under “Devices” with a green dot. If Windows doesn’t see it, install the USB driver from your phone’s manufacturer.</value></data>
+  <data name="HelpStep5Title" xml:space="preserve"><value>Clean up</value></data>
+  <data name="HelpStep5Body" xml:space="preserve"><value>EasyDebloat for ready-made lists, ProDebloat to pick packages yourself.</value></data>
+  <data name="HelpSupportTitle" xml:space="preserve"><value>Support</value></data>
+  <data name="HelpSupportBody" xml:space="preserve"><value>Questions or problems? Get in touch through cjrlabs.com.</value></data>
+  <data name="OutputTitle" xml:space="preserve"><value>Output</value></data>
+  <data name="OutputEmpty" xml:space="preserve"><value>No output yet.</value></data>
+  <data name="OutputClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="OutputStartFormat" xml:space="preserve"><value>Removing {0} packages from {1} …</value></data>
+  <data name="ErrorShowDetails" xml:space="preserve"><value>Show details</value></data>
+  <data name="ErrorHintAdb" xml:space="preserve"><value>Reconnect the USB cable and unlock the phone. If it keeps happening, restart CleanDroid.</value></data>
+  <data name="ErrorHintNetwork" xml:space="preserve"><value>Check your internet connection and try again.</value></data>
+  <data name="ErrorHintNoAccess" xml:space="preserve"><value>Windows denied access. Check that the folder isn’t protected.</value></data>
+  <data name="SettingsGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Language</value></data>
+  <data name="SettingsLanguageSystemFormat" xml:space="preserve"><value>Same as Windows ({0})</value></data>
+  <data name="SettingsRestartHint" xml:space="preserve"><value>Takes effect after a restart.</value></data>
+  <data name="SettingsRestartNow" xml:space="preserve"><value>Restart now</value></data>
+  <data name="SettingsTheme" xml:space="preserve"><value>Appearance</value></data>
+  <data name="SettingsThemeSystem" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="SettingsThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="SettingsThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="SettingsUpdates" xml:space="preserve"><value>Updates</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>Updates are only available in the installed version.</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Checking for updates …</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>You’re up to date.</value></data>
+  <data name="UpdateAvailableFormat" xml:space="preserve"><value>Version {0} is available.</value></data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve"><value>Downloading version {0} … {1} %</value></data>
+  <data name="UpdateReady" xml:space="preserve"><value>The update is ready. It is installed when the app restarts.</value></data>
+  <data name="UpdateFailedShort" xml:space="preserve"><value>The last update attempt failed.</value></data>
+  <data name="UpdateCheckFailed" xml:space="preserve"><value>Couldn’t check for updates.</value></data>
+  <data name="UpdateDownloadFailed" xml:space="preserve"><value>The update couldn’t be downloaded.</value></data>
+  <data name="UpdateSignatureFailed" xml:space="preserve"><value>The update didn’t pass the signature check and was not installed. Please report this to us.</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="UpdateDownload" xml:space="preserve"><value>Download update</value></data>
+  <data name="UpdateRestart" xml:space="preserve"><value>Restart and install</value></data>
+  <data name="UpdateSourceHint" xml:space="preserve"><value>Updates come from GitHub (cjrlabs/cleandroid-oss) and are only installed if they carry our signature.</value></data>
+  <data name="UpdateSidebarHint" xml:space="preserve"><value>Update available</value></data>
+  <data name="SettingsAbout" xml:space="preserve"><value>About</value></data>
+  <data name="SettingsVersionFormat" xml:space="preserve"><value>CleanDroid {0}</value></data>
+  <data name="SettingsAdbVersionFormat" xml:space="preserve"><value>Android platform-tools {0}</value></data>
+  <data name="SettingsAboutText" xml:space="preserve"><value>Free and open source (GNU GPL v3), by CJR Labs. Uses Google’s Android platform-tools (adb). Not affiliated with Google. Android is a trademark of Google LLC.</value></data>
+  <data name="SettingsLicenses" xml:space="preserve"><value>Third-party licenses</value></data>
+  <data name="SettingsAppLicense" xml:space="preserve"><value>License (GPL-3.0)</value></data>
+  <data name="SettingsSourceCode" xml:space="preserve"><value>Source code</value></data>
+  <data name="SettingsOpenLogFolder" xml:space="preserve"><value>Open log folder</value></data>
+  <data name="SettingsWebsite" xml:space="preserve"><value>cjrlabs.com</value></data>
+</root>

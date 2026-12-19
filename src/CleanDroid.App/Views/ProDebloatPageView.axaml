@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CleanDroid.App.ViewModels"
+             xmlns:views="using:CleanDroid.App.Views"
+             xmlns:res="using:CleanDroid.App.Resources"
+             x:Class="CleanDroid.App.Views.ProDebloatPageView"
+             x:DataType="vm:ProDebloatViewModel">
+  <Grid Margin="{DynamicResource PagePadding}" RowDefinitions="Auto,Auto,Auto,*,Auto,Auto">
+
+    <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,20">
+      <TextBlock Classes="title" Text="{x:Static res:Strings.NavPro}" />
+      <TextBlock Classes="subtitle" MaxWidth="620" HorizontalAlignment="Left" Text="{x:Static res:Strings.ProSubtitle}" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="1" Spacing="10" Margin="0,0,0,12">
+      <Border Classes="confirm" IsVisible="{Binding !Devices.HasActiveDevice}">
+        <StackPanel Spacing="2">
+          <TextBlock Classes="body" FontWeight="SemiBold" Text="{x:Static res:Strings.DebloatNoDeviceTitle}" />
+          <TextBlock Classes="hint" Text="{x:Static res:Strings.DebloatNoDeviceHint}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="flat" IsVisible="{Binding LoadError, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ContentControl Content="{Binding LoadError}" />
+      </Border>
+    </StackPanel>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,0,0,10" IsVisible="{Binding Devices.HasActiveDevice}">
+      <TextBox Classes="soft" MaxWidth="360" HorizontalAlignment="Left"
+               PlaceholderText="{x:Static res:Strings.ProFilterPlaceholder}"
+               AutomationProperties.Name="{x:Static res:Strings.ProFilterPlaceholder}"
+               Text="{Binding Filter}" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+        <TextBlock Classes="hint" VerticalAlignment="Center" Text="{Binding SelectedText}" Margin="0,0,4,0" />
+        <Button Classes="ghost" Padding="12,8" Command="{Binding ClearSelectionCommand}" Content="{x:Static res:Strings.ProClearSelection}" />
+        <Button Classes="ghost" Padding="12,8" Command="{Binding ReloadCommand}" IsEnabled="{Binding !IsLoading}" Content="{x:Static res:Strings.ProReload}" />
+      </StackPanel>
+    </Grid>
+
+    <Border Grid.Row="3" Classes="card" Padding="8" IsVisible="{Binding Devices.HasActiveDevice}">
+      <Panel>
+        <StackPanel Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsLoading}">
+          <ProgressBar IsIndeterminate="True" Width="160" />
+          <TextBlock Classes="hint" Text="{x:Static res:Strings.ProLoading}" />
+        </StackPanel>
+        <!-- Virtualized: phones have 300+ packages. -->
+        <ListBox Classes="packages" ItemsSource="{Binding Packages}" IsVisible="{Binding !IsLoading}"
+                 IsEnabled="{Binding !IsRunning}" />
+      </Panel>
+    </Border>
+
+    <Border Grid.Row="4" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,1,0,0" Padding="0,14,0,0" Margin="0,14,0,14">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="hint" VerticalAlignment="Center" MaxWidth="440" HorizontalAlignment="Left" Margin="0,0,20,0"
+                   Text="{x:Static res:Strings.ProFooter}" />
+        <Button Grid.Column="1" Classes="primary" Command="{Binding StartCommand}" IsEnabled="{Binding CanStart}"
+                Content="{x:Static res:Strings.ProRemove}" />
+      </Grid>
+    </Border>
+
+    <views:PackageActions Grid.Row="5" />
+  </Grid>
+</UserControl>

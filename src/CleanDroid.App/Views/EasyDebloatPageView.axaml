@@ -1,0 +1,127 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CleanDroid.App.ViewModels"
+             xmlns:views="using:CleanDroid.App.Views"
+             xmlns:debloat="using:CleanDroid.Core.Debloat"
+             xmlns:res="using:CleanDroid.App.Resources"
+             x:Class="CleanDroid.App.Views.EasyDebloatPageView"
+             x:DataType="vm:EasyDebloatViewModel">
+  <Grid Margin="{DynamicResource PagePadding}" RowDefinitions="Auto,Auto,*,Auto,Auto">
+
+    <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,18">
+      <TextBlock Classes="title" Text="{x:Static res:Strings.NavEasy}" />
+      <TextBlock Classes="subtitle" MaxWidth="620" HorizontalAlignment="Left" Text="{x:Static res:Strings.EasySubtitle}" />
+    </StackPanel>
+
+    <Border Grid.Row="1" Classes="confirm" Margin="0,0,0,14" IsVisible="{Binding !Devices.HasActiveDevice}">
+      <StackPanel Spacing="2">
+        <TextBlock Classes="body" FontWeight="SemiBold" Text="{x:Static res:Strings.DebloatNoDeviceTitle}" />
+        <TextBlock Classes="hint" Text="{x:Static res:Strings.DebloatNoDeviceHint}" />
+      </StackPanel>
+    </Border>
+
+    <Grid Grid.Row="2" ColumnDefinitions="250,16,*">
+
+      <!-- Which list -->
+      <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="section" Text="{x:Static res:Strings.EasyPackageSection}" Margin="2,0,0,0" />
+          <ListBox Classes="cards" ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedChoice}"
+                   IsEnabled="{Binding !IsRunning}">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="8" />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+              <DataTemplate DataType="vm:PresetChoice">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Title}" FontWeight="Medium" />
+                  <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding Hint}" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+
+          <StackPanel Spacing="6" IsVisible="{Binding IsBrandPickerVisible}">
+            <TextBlock Classes="section" Margin="2,4,0,0" Text="{x:Static res:Strings.EasyBrand}" />
+            <ComboBox Classes="soft" HorizontalAlignment="Stretch" ItemsSource="{Binding Brands}" SelectedItem="{Binding SelectedBrand}"
+                      IsEnabled="{Binding !IsRunning}"
+                      AutomationProperties.Name="{x:Static res:Strings.EasyBrand}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate DataType="debloat:DebloatList">
+                  <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- What will be removed: the list matched against the phone -->
+      <Border Grid.Column="2" Classes="card" Padding="14,12">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <TextBlock Classes="body" FontWeight="SemiBold" VerticalAlignment="Center" Text="{x:Static res:Strings.EasyPreviewSection}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Button Classes="ghost" Padding="10,6" Command="{Binding SelectRecommendedCommand}" IsEnabled="{Binding !IsRunning}"
+                      Content="{x:Static res:Strings.EasySelectRecommended}" />
+              <Button Classes="ghost" Padding="10,6" Command="{Binding SelectNoneCommand}" IsEnabled="{Binding !IsRunning}"
+                      Content="{x:Static res:Strings.EasySelectNone}" />
+            </StackPanel>
+          </Grid>
+
+          <StackPanel Grid.Row="1" Spacing="2" Margin="0,6,0,8">
+            <TextBlock Classes="hint" FontWeight="Medium" TextWrapping="Wrap" Text="{Binding PreviewText}" />
+            <TextBlock Classes="hint" TextWrapping="Wrap" Text="{x:Static res:Strings.EasyRiskHint}" />
+          </StackPanel>
+
+          <Panel Grid.Row="2">
+            <StackPanel Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsChecking}">
+              <ProgressBar IsIndeterminate="True" Width="160" />
+              <TextBlock Classes="hint" HorizontalAlignment="Center" Text="{x:Static res:Strings.EasyChecking}" />
+            </StackPanel>
+            <StackPanel Spacing="8" IsVisible="{Binding !IsChecking}">
+              <ContentControl Content="{Binding LoadError}" IsVisible="{Binding LoadError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <TextBlock Classes="body" HorizontalAlignment="Center" Margin="0,24,0,0" IsVisible="{Binding IsNothingOnDevice}"
+                         Text="{x:Static res:Strings.EasyNothingOnDevice}" />
+            </StackPanel>
+            <ListBox Classes="packages" ItemsSource="{Binding Items}" IsEnabled="{Binding !IsRunning}"
+                     IsVisible="{Binding !IsChecking}" />
+          </Panel>
+
+          <!-- Not on this phone: listed for completeness, nothing to do. -->
+          <Expander Grid.Row="3" Margin="0,8,0,0" IsVisible="{Binding HasMissing}" Header="{Binding MissingText}" Padding="8">
+            <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto">
+              <ItemsControl ItemsSource="{Binding MissingItems}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate DataType="vm:PackageItemViewModel">
+                    <TextBlock Classes="hint" Margin="0,1">
+                      <Run Text="{Binding Title}" />
+                      <Run Text="  " />
+                      <Run Text="{Binding Package}" FontFamily="{StaticResource MonoFont}" FontSize="11" />
+                    </TextBlock>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Expander>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="3" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,1,0,0" Padding="0,14,0,0" Margin="0,14,0,14">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="hint" VerticalAlignment="Center" MaxWidth="440" HorizontalAlignment="Left" Margin="0,0,20,0"
+                   TextWrapping="Wrap" Text="{x:Static res:Strings.EasyFooter}" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="14">
+          <TextBlock Classes="hint" VerticalAlignment="Center" Text="{Binding SelectedText}" />
+          <Button Classes="primary" Command="{Binding StartCommand}" IsEnabled="{Binding CanStart}"
+                  Content="{x:Static res:Strings.DebloatStart}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <views:PackageActions Grid.Row="4" />
+  </Grid>
+</UserControl>

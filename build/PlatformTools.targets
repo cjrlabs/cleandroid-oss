@@ -1,0 +1,44 @@
+<Project>
+  <!--
+    Ships the pinned Android SDK Platform-Tools (adb.exe, its two DLLs and Google's NOTICE.txt) in a
+    "platform-tools" folder next to CleanDroid.exe, for both `dotnet build` and `dotnet publish`.
+
+    build/fetch-adb.ps1 runs automatically when native/platform-tools is missing or the pin in
+    build/platform-tools.json changed (it verifies the SHA-256 and never pulls "latest").
+    adb stays a separate, unmodified program that the app starts as a child process.
+  -->
+  <PropertyGroup>
+    <PlatformToolsDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..', 'native', 'platform-tools'))</PlatformToolsDir>
+    <PlatformToolsPinFile>$(MSBuildThisFileDirectory)platform-tools.json</PlatformToolsPinFile>
+    <PlatformToolsStampFile>$(PlatformToolsDir).pinned</PlatformToolsStampFile>
+    <ShipPlatformTools Condition="'$(ShipPlatformTools)' == ''">true</ShipPlatformTools>
+
+    <!-- Windows PowerShell 5.1 is always present on Windows; the script supports it. -->
+    <PlatformToolsFetchCommand>powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$(MSBuildThisFileDirectory)fetch-adb.ps1"</PlatformToolsFetchCommand>
+  </PropertyGroup>
+
+  <Target Name="FetchPlatformTools"
+          Condition="'$(ShipPlatformTools)' == 'true'"
+          Inputs="$(PlatformToolsPinFile);$(MSBuildThisFileDirectory)fetch-adb.ps1"
+          Outputs="$(PlatformToolsStampFile)">
+    <Exec Command="$(PlatformToolsFetchCommand)" />
+    <Error Condition="!Exists('$(PlatformToolsStampFile)')"
+           Text="Platform-tools missing in $(PlatformToolsDir). Run: pwsh build/fetch-adb.ps1" />
+  </Target>
+
+  <Target Name="IncludePlatformTools"
+          Condition="'$(ShipPlatformTools)' == 'true'"
+          DependsOnTargets="FetchPlatformTools"
+          BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <_PlatformToolsFile Include="$(PlatformToolsDir)adb.exe;$(PlatformToolsDir)AdbWinApi.dll;$(PlatformToolsDir)AdbWinUsbApi.dll;$(PlatformToolsDir)NOTICE.txt;$(PlatformToolsDir)source.properties" />
+      <None Include="@(_PlatformToolsFile)"
+            Link="platform-tools\%(Filename)%(Extension)"
+            CopyToOutputDirectory="PreserveNewest"
+            CopyToPublishDirectory="PreserveNewest"
+            Visible="false" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(_PlatformToolsFile.FullPath)')"
+           Text="Platform-tools file %(_PlatformToolsFile.Filename)%(_PlatformToolsFile.Extension) not found in $(PlatformToolsDir)." />
+  </Target>
+</Project>

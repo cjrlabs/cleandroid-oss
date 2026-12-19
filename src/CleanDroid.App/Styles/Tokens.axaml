@@ -1,0 +1,69 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Design tokens. Everything that differs between light and dark lives in the ThemeDictionaries and
+    MUST be used via {DynamicResource}, so switching the theme works live.
+  -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F3F3F5" />
+      <SolidColorBrush x:Key="SidebarBrush" Color="#FBFBFC" />
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="SurfaceAltBrush" Color="#F5F5F7" />
+      <SolidColorBrush x:Key="StrokeBrush" Color="#E4E4E9" />
+      <SolidColorBrush x:Key="StrokeStrongBrush" Color="#C6C6CF" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#17171A" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#6C6C77" />
+      <SolidColorBrush x:Key="HoverBrush" Color="#0F000000" />
+      <SolidColorBrush x:Key="PressBrush" Color="#1A000000" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#143435FF" />
+      <SolidColorBrush x:Key="AccentForegroundBrush" Color="#3435FF" />
+      <SolidColorBrush x:Key="WarnSoftBrush" Color="#1AE8890C" />
+      <SolidColorBrush x:Key="ErrorBrush" Color="#D70015" />
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#121215" />
+      <SolidColorBrush x:Key="SidebarBrush" Color="#1A1A1F" />
+      <SolidColorBrush x:Key="SurfaceBrush" Color="#202026" />
+      <SolidColorBrush x:Key="SurfaceAltBrush" Color="#26262D" />
+      <SolidColorBrush x:Key="StrokeBrush" Color="#31313A" />
+      <SolidColorBrush x:Key="StrokeStrongBrush" Color="#4A4A55" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F2F2F5" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#9B9BA6" />
+      <SolidColorBrush x:Key="HoverBrush" Color="#14FFFFFF" />
+      <SolidColorBrush x:Key="PressBrush" Color="#22FFFFFF" />
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="#293435FF" />
+      <!-- Lighter than AccentBrush, otherwise too little contrast on dark backgrounds -->
+      <SolidColorBrush x:Key="AccentForegroundBrush" Color="#7F80FF" />
+      <SolidColorBrush x:Key="WarnSoftBrush" Color="#26E8890C" />
+      <SolidColorBrush x:Key="ErrorBrush" Color="#FF453A" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- Theme independent -->
+  <SolidColorBrush x:Key="AccentBrush" Color="#3435FF" />
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="#4D4EFF" />
+  <SolidColorBrush x:Key="AccentPressedBrush" Color="#2728D6" />
+  <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="SuccessBrush" Color="#30C05A" />
+  <SolidColorBrush x:Key="SuccessSoftBrush" Color="#2130C05A" />
+  <SolidColorBrush x:Key="WarnBrush" Color="#E8890C" />
+  <SolidColorBrush x:Key="ConsoleBrush" Color="#0E0F13" />
+  <SolidColorBrush x:Key="ConsoleTextBrush" Color="#E4E4EA" />
+  <SolidColorBrush x:Key="ConsoleChromeBrush" Color="#16FFFFFF" />
+
+  <FontFamily x:Key="MonoFont">Cascadia Code,Cascadia Mono,Consolas,monospace</FontFamily>
+
+  <Thickness x:Key="PagePadding">28,24,28,24</Thickness>
+
+  <!-- Brand mark (four-point spark) and sidebar icons, 18x18 grid. -->
+  <!-- branding/mark-small.svg (built by branding/build_kit.py): the sidebar shows it at 32 px, where the wider gap reads better. -->
+  <StreamGeometry x:Key="LogoMark">M65.39,38.61L90.9,38.61A6,6 0 0 1 95.15,40.37L215.63,160.85A6,6 0 0 1 217.39,165.1L217.39,190.61A48,48 0 0 1 169.39,238.61L65.39,238.61A48,48 0 0 1 17.39,190.61L17.39,86.61A48,48 0 0 1 65.39,38.61ZM129.09,17.4L190.6,17.4A48,48 0 0 1 238.6,65.4L238.6,126.91A6,6 0 0 1 228.36,131.15L124.85,27.64A6,6 0 0 1 129.09,17.4Z</StreamGeometry>
+  <StreamGeometry x:Key="IconDevices">M6.4,1.9 H11.6 A1.8,1.8 0 0 1 13.4,3.7 V14.3 A1.8,1.8 0 0 1 11.6,16.1 H6.4 A1.8,1.8 0 0 1 4.6,14.3 V3.7 A1.8,1.8 0 0 1 6.4,1.9 Z M7.9,13.8 H10.1</StreamGeometry>
+  <StreamGeometry x:Key="IconEasy">M10.2,1.8 L4.6,9.6 H8.6 L7.8,16.2 L13.4,8.4 H9.4 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconPro">M3,5 H15 M3,9 H15 M3,13 H15 M6.6,3.5 V6.5 M11.4,7.5 V10.5 M8.2,11.5 V14.5</StreamGeometry>
+  <StreamGeometry x:Key="IconRestore">M3.2,9 A5.8,5.8 0 1 0 5,4.8 M2.8,2.4 V5.4 H5.8 M9,5.6 V9 L11.4,10.6</StreamGeometry>
+  <StreamGeometry x:Key="IconHelp">M9,1.6 A7.4,7.4 0 1 0 9.01,1.6 Z M6.9,6.7 A2.1,2.1 0 1 1 9,9 V10.7 M9,12.9 V13.4</StreamGeometry>
+  <StreamGeometry x:Key="IconSettings">M9,6.4 A2.6,2.6 0 1 0 9.01,6.4 Z M9,1.5 V3.4 M9,14.6 V16.5 M1.5,9 H3.4 M14.6,9 H16.5 M3.7,3.7 L5,5 M13,13 L14.3,14.3 M3.7,14.3 L5,13 M13,5 L14.3,3.7</StreamGeometry>
+</ResourceDictionary>

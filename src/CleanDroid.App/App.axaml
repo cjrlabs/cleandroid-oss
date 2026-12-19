@@ -1,0 +1,48 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CleanDroid.App.ViewModels"
+             xmlns:res="using:CleanDroid.App.Resources"
+             x:Class="CleanDroid.App.App"
+             RequestedThemeVariant="Default">
+  <!-- Default = follow the Windows light/dark setting. -->
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://CleanDroid/Styles/Tokens.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <!-- One look for every error: what failed, what to do, technical text folded away. -->
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:UserError">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="body" FontWeight="SemiBold" Text="{Binding Message}" />
+        <TextBlock Classes="hint" Text="{Binding Hint}" IsVisible="{Binding HasHint}" />
+        <Expander Header="{x:Static res:Strings.ErrorShowDetails}" IsVisible="{Binding HasDetails}" Padding="8">
+          <SelectableTextBlock FontFamily="{StaticResource MonoFont}" FontSize="12" TextWrapping="Wrap" Text="{Binding Details}" />
+        </Expander>
+      </StackPanel>
+    </DataTemplate>
+    <!-- One package row everywhere (EasyDebloat, ProDebloat, Restore): name, risk badge, package id, what removing means. -->
+    <DataTemplate DataType="vm:PackageItemViewModel">
+      <CheckBox Classes="pkg" IsChecked="{Binding IsChecked}" AutomationProperties.Name="{Binding Title}">
+        <StackPanel Spacing="2">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="{Binding Title}" FontWeight="Medium" VerticalAlignment="Center" Classes.mono="{Binding !HasName}" />
+            <Border Classes="badge" Classes.recommended="{Binding IsRecommended}" Classes.risky="{Binding IsRisky}"
+                    IsVisible="{Binding RiskText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+              <TextBlock Text="{Binding RiskText}" />
+            </Border>
+          </StackPanel>
+          <TextBlock Classes="mono" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"
+                     Text="{Binding Package}" IsVisible="{Binding HasName}" />
+          <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding Note}" IsVisible="{Binding HasNote}" />
+        </StackPanel>
+      </CheckBox>
+    </DataTemplate>
+  </Application.DataTemplates>
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://CleanDroid/Styles/Controls.axaml" />
+  </Application.Styles>
+</Application>

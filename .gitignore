@@ -1,0 +1,18 @@
+# Platform-tools (adb) are fetched by script from the pinned Google release
+native/
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+.idea/
+artifacts/
+TestResults/
+
+# macOS
+.DS_Store
+
+# Update signing key: never commit
+update-signing.key
+*.pem

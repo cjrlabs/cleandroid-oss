@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CleanDroid.App.ViewModels"
+             xmlns:res="using:CleanDroid.App.Resources"
+             x:Class="CleanDroid.App.Views.HelpPageView"
+             x:DataType="vm:HelpPageViewModel">
+  <Grid Margin="{DynamicResource PagePadding}" RowDefinitions="Auto,*">
+
+    <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,20">
+      <TextBlock Classes="title" Text="{x:Static res:Strings.NavHelp}" />
+      <TextBlock Classes="subtitle" MaxWidth="620" HorizontalAlignment="Left" Text="{x:Static res:Strings.HelpSubtitle}" />
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="12">
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="Auto,*">
+              <Border Width="24" Height="24" CornerRadius="12" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top">
+                <TextBlock Text="1" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentForegroundBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <StackPanel Grid.Column="1" Margin="13,1,0,0" Spacing="2">
+                <TextBlock Classes="body" FontWeight="SemiBold" Text="{x:Static res:Strings.HelpStep1Title}" />
+                <TextBlock Classes="hint" Text="{x:Static res:Strings.HelpStep1Body}" />
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*">
+              <Border Width="24" Height="24" CornerRadius="12" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top">
+                <TextBlock Text="2" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentForegroundBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <StackPanel Grid.Column="1" Margin="13,1,0,0" Spacing="2">
+                <TextBlock Classes="body" FontWeight="SemiBold" Text="{x:Static res:Strings.HelpStep2Title}" />
+                <TextBlock Classes="hint" Text="{x:Static res:Strings.HelpStep2Body}" />
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*">
+              <Border Width="24" Height="24" CornerRadius="12" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top">
+                <TextBlock Text="3" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentForegroundBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <StackPanel Grid.Column="1" Margin="13,1,0,0" Spacing="2">
+                <TextBlock Classes="body" FontWeight="SemiBold" Text="{x:Static res:Strings.HelpStep3Title}" />
+                <TextBlock Classes="hint" Text="{x:Static res:Strings.HelpStep3Body}" />
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*">
+              <Border Width="24" Height="24" CornerRadius="12" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top">
+                <TextBlock Text="4" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentForegroundBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <StackPanel Grid.Column="1" Margin="13,1,0,0" Spacing="2">
+                <TextBlock Classes="body" FontWeight="SemiBold" Text="{x:Static res:Strings.HelpStep4Title}" />
+                <TextBlock Classes="hint" Text="{x:Static res:Strings.HelpStep4Body}" />
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*">
+              <Border Width="24" Height="24" CornerRadius="12" Background="{DynamicResource AccentSoftBrush}" VerticalAlignment="Top">
+                <TextBlock Text="5" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentForegroundBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <StackPanel Grid.Column="1" Margin="13,1,0,0" Spacing="2">
+                <TextBlock Classes="body" FontWeight="SemiBold" Text="{x:Static res:Strings.HelpStep5Title}" />
+                <TextBlock Classes="hint" Text="{x:Static res:Strings.HelpStep5Body}" />
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="flat">
+          <StackPanel Spacing="3">
+            <TextBlock Classes="body" FontWeight="SemiBold" Text="{x:Static res:Strings.HelpSupportTitle}" />
+            <TextBlock Classes="hint" Text="{x:Static res:Strings.HelpSupportBody}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CleanDroid.App.ViewModels"
+             xmlns:res="using:CleanDroid.App.Resources"
+             x:Class="CleanDroid.App.Views.PackageActions"
+             x:DataType="vm:PackageActionViewModel">
+  <!--
+    Bottom of EasyDebloat / ProDebloat / Restore, below the page's start button: confirmation, progress and
+    summary of the run, then the output console.
+  -->
+  <StackPanel Spacing="12">
+    <!-- Confirm: removing is a real change on the device. -->
+    <Border Classes="confirm" IsVisible="{Binding IsConfirming}">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4" VerticalAlignment="Center" Margin="0,0,16,0">
+          <TextBlock Classes="body" FontWeight="SemiBold" TextWrapping="Wrap" Text="{Binding ConfirmText}" />
+          <TextBlock Classes="body" TextWrapping="Wrap" Foreground="{DynamicResource WarnBrush}"
+                     Text="{Binding ConfirmWarning}" IsVisible="{Binding HasConfirmWarning}" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Button Classes="ghost" Command="{Binding CancelConfirmCommand}" Content="{x:Static res:Strings.ActionCancel}" />
+          <Button Classes="primary" Command="{Binding ConfirmCommand}" Content="{x:Static res:Strings.DebloatConfirm}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Running -->
+    <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding IsRunning}">
+      <StackPanel Spacing="6" VerticalAlignment="Center" Margin="0,0,16,0">
+        <TextBlock Classes="hint" Text="{Binding ProgressText}" />
+        <ProgressBar Minimum="0" Maximum="{Binding Total}" Value="{Binding Done}" />
+      </StackPanel>
+      <Button Grid.Column="1" Classes="ghost" Command="{Binding CancelCommand}" Content="{x:Static res:Strings.ActionStop}" />
+    </Grid>
+
+    <TextBlock Classes="body" FontWeight="Medium" Text="{Binding Summary}"
+               IsVisible="{Binding Summary, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+    <!-- Output console: appears with the first line, so the lists above get the room until then. -->
+    <Border Height="150" IsVisible="{Binding !Output.IsEmpty}" CornerRadius="14" Background="{DynamicResource ConsoleBrush}" ClipToBounds="True"
+            BoxShadow="0 6 20 0 #22000000">
+      <Grid RowDefinitions="Auto,*">
+        <Border Grid.Row="0" Background="{DynamicResource ConsoleChromeBrush}" CornerRadius="14,14,0,0" Padding="14,6">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+              <Ellipse Width="8" Height="8" Fill="{DynamicResource AccentForegroundBrush}" VerticalAlignment="Center" />
+              <TextBlock Text="{x:Static res:Strings.OutputTitle}" FontSize="12" FontWeight="Medium"
+                         Foreground="{DynamicResource ConsoleTextBrush}" VerticalAlignment="Center" />
+            </StackPanel>
+            <Button Grid.Column="1" Background="Transparent" Padding="8,2" FontSize="11"
+                    Foreground="{DynamicResource ConsoleTextBrush}"
+                    IsVisible="{Binding !Output.IsEmpty}"
+                    Command="{Binding Output.ClearCommand}" Content="{x:Static res:Strings.OutputClear}" />
+          </Grid>
+        </Border>
+        <Panel Grid.Row="1">
+          <TextBlock Margin="14,10" FontFamily="{StaticResource MonoFont}" FontSize="12" Foreground="#6E6E7A"
+                     IsVisible="{Binding Output.IsEmpty}" Text="{x:Static res:Strings.OutputEmpty}" />
+          <ScrollViewer x:Name="ConsoleScroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <SelectableTextBlock Margin="14,10" FontFamily="{StaticResource MonoFont}" FontSize="12"
+                                 Foreground="{DynamicResource ConsoleTextBrush}" TextWrapping="Wrap"
+                                 Text="{Binding Output.Text}" />
+          </ScrollViewer>
+        </Panel>
+      </Grid>
+    </Border>
+  </StackPanel>
+</UserControl>
